@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'armor-customizer'
+
+// One Gradle subproject per Minecraft version. Both compile the shared code in /common.
+include 'mc1_21_11'
+include 'mc26_3'
+project(':mc1_21_11').projectDir = file('versions/1.21.11')
+project(':mc26_3').projectDir = file('versions/26.3')

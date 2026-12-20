@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.armorcustomizer.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HumanoidMobRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

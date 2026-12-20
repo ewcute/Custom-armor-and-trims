@@ -1,0 +1,7 @@
+// Root build: only declares the two Loom flavours so both subprojects can use them.
+//   net.fabricmc.fabric-loom-remap -> obfuscated Minecraft (1.21.x), remaps to/from Mojang names
+//   net.fabricmc.fabric-loom       -> unobfuscated Minecraft (26.x), no mappings, no remapping
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.4' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.4' apply false
+}

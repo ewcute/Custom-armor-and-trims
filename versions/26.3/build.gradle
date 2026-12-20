@@ -1,0 +1,38 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+def minecraftVersion = '26.3'
+def loaderVersion    = '0.20.1'
+def fabricApiVersion = '0.166.2+26.3'
+def javaVersion      = 25
+
+group = 'dev.armorcustomizer'
+version = "1.0.0+mc${minecraftVersion}"
+base { archivesName = 'armor-customizer' }
+
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    // 26.x is unobfuscated: no mappings line, and plain implementation instead of modImplementation.
+    implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = javaVersion }
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVersion)
+    targetCompatibility = JavaVersion.toVersion(javaVersion)
+    withSourcesJar()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
